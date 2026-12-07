@@ -19,6 +19,18 @@ proc fedsql sessref=&CAS_SESSION;
          sum(case when CustomerName is null then 1 else 0 end)
   from &caslib..finalist_partitioned
   union all
+  select 'finalist_compressed',count(*),sum(Quantity),
+         sum(case when Country_Name is null then 1 else 0 end),
+         sum(case when Item is null then 1 else 0 end),
+         sum(case when CustomerName is null then 1 else 0 end)
+  from &caslib..finalist_compressed
+  union all
+  select 'finalist_dvr',count(*),sum(Quantity),
+         sum(case when Country_Name is null then 1 else 0 end),
+         sum(case when Item is null then 1 else 0 end),
+         sum(case when CustomerName is null then 1 else 0 end)
+  from &caslib..finalist_dvr
+  union all
   select 'result_standard',count(*),sum(Quantity),
          sum(case when Country_Name is null then 1 else 0 end),
          sum(case when Item is null then 1 else 0 end),

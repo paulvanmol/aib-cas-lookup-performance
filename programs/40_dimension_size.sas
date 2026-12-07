@@ -19,7 +19,7 @@
     proc fedsql sessref=&CAS_SESSION %plan_opts(&rep);
       create table &caslib..x1_product {options replace=true} as
       select o.OrderID,o.OrderDate,o.CustomerID,o.Country,o.ProductID,o.Quantity,p.Item,p.Manufacturer
-      from &caslib..orders_raw o left join &caslib..product_thin p on o.ProductID=p.ProductID;
+      from &caslib..orders_raw o left join &caslib..products_thin p on o.ProductID=p.ProductID;
     quit;
     %bench_stop(experiment=Dimension size,candidate=PRODUCT_DIRECT,rep=&rep,measured=%eval(&rep>0))
   %end;
@@ -32,7 +32,7 @@
     proc fedsql sessref=&CAS_SESSION %plan_opts(&rep);
       create table &caslib..x1_customer {options replace=true} as
       select o.OrderID,o.OrderDate,o.CustomerID,o.Country,o.ProductID,o.Quantity,u.CustomerName
-      from &caslib..orders_raw o left join &caslib..customer_thin u on o.CustomerID=u.CustomerID;
+      from &caslib..orders_raw o left join &caslib..customers_thin u on o.CustomerID=u.CustomerID;
     quit;
     %bench_stop(experiment=Dimension size,candidate=CUSTOMER_DIRECT,rep=&rep,measured=%eval(&rep>0))
   %end;

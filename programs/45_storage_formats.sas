@@ -1,9 +1,9 @@
 /* Experiment 6: create equivalent STANDARD, DVR, and compressed tables. */
-%macro make_copy(candidate=,name=,format=STANDARD,compress=false);
+%macro make_copy(candidate=,input=x3_lean,name=,format=STANDARD,compress=false);
   %bench_start
   proc cas;
     table.copyTable /
-      table={caslib="&CASLIB",name="x3_lean"},
+      table={caslib="&CASLIB",name="&input"},
       casout={caslib="&CASLIB",name="&name",memoryFormat="&format",compress=&compress,replace=true};
   quit;
   %bench_stop(experiment=Storage formats,candidate=&candidate._COPY,phase=PREP,rep=1,measured=1)
@@ -12,16 +12,25 @@
 %make_copy(candidate=DVR,name=result_dvr,format=DVR,compress=false)
 %make_copy(candidate=COMPRESSED,name=result_compressed,format=STANDARD,compress=true)
 
+%make_copy(candidate=DVR,input=orders_raw,name=orders_dvr,format=DVR,compress=false)
+%make_copy(candidate=DVR,input=orders_raw,name=orders_compressed,format=STANDARD,compress=true)
+%make_copy(candidate=DVR,input=customers_prep,name=customers_dvr,format=DVR,compress=false)
+%make_copy(candidate=DVR,input=customers_prep_var,name=customers_dvr_var,format=DVR,compress=false)
+%make_copy(candidate=DVR,input=customers_prep,name=customers_compressed,format=STANDARD,compress=true)
+
 %table_details(result_standard)
 %table_details(result_dvr)
-%table_details(result_compressed)
+%table_details(orders_compressed)
+%table_details(customers_compressed)
+%table_details(orders_dvr)
+%table_details(customers_dvr)
 
 %macro summarize(candidate=,source=,out=);
   %do rep=0 %to &MEASURED_RUNS;
     %drop_cas(&out)
     %bench_start
     proc fedsql sessref=&CAS_SESSION %plan_opts(&rep);
-      create table &caslib..&out {options replace=true} as
+      create table &caslib..&out {options replace=true compress=&compress} as
       select Country_Name,Manufacturer,sum(Quantity) as Units
       from &caslib..&source group by Country_Name,Manufacturer;
     quit;

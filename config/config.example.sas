@@ -1,9 +1,9 @@
 /* Copy to config/config.sas and edit for your environment. */
-%let PROJECT_ROOT=/home/sas/aib_cas_lookup_performance;
+%let PROJECT_ROOT=/mnt/viya-share/data/aib-cas-lookup-performance;
 
 /* CAS settings */
 %let CAS_SESSION=mysession;
-%let CASLIB=DM;
+%let CASLIB=CASUSER;
 %let CAS_TIMEOUT=1800;
 
 /* SYNTHETIC or EXTERNAL */
@@ -11,10 +11,10 @@
 %let SOURCE_DATA_DIR=&PROJECT_ROOT/data/source;
 
 /* DEMO, WORKSHOP, SOURCE_SCALE, or CUSTOM */
-%let DATA_PROFILE=DEMO;
-%let CUSTOM_ORDER_ROWS=100000;
-%let CUSTOM_CUSTOMER_ROWS=10000;
-%let CUSTOM_PRODUCT_ROWS=70;
+%let DATA_PROFILE=SOURCE_SCALE;
+%let CUSTOM_ORDER_ROWS=100000000;
+%let CUSTOM_CUSTOMER_ROWS=10000000;
+%let CUSTOM_PRODUCT_ROWS=7000;
 %let RANDOM_SEED=271828;
 
 /* Benchmark controls */
