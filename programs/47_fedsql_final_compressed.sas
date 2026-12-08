@@ -42,7 +42,7 @@ quit;
 
 proc casutil ; 
 promote casdata="FedSQL_final_compressed" incaslib="casuser" casout="FedSQL_final_compressed" outcaslib="casuser"  ;
-save casdata="FedSQL_final_compressed" incaslib="casuser" outcaslib="casuser" casout="FedSQL_final_compressed.sashdat" replace ; 
+*save casdata="FedSQL_final_compressed" incaslib="casuser" outcaslib="casuser" casout="FedSQL_final_compressed.sashdat" replace ; 
 contents casdata="FedSQL_final_compressed" incaslib="casuser"; 
 quit; 
 

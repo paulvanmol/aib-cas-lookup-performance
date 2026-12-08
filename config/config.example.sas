@@ -1,5 +1,5 @@
 /* Copy to config/config.sas and edit for your environment. */
-%let PROJECT_ROOT=/mnt/viya-share/data/aib-cas-lookup-performance;
+%let PROJECT_ROOT=/home/student/aib-cas-lookup-performance;
 
 /* CAS settings */
 %let CAS_SESSION=mysession;
@@ -11,7 +11,7 @@
 %let SOURCE_DATA_DIR=&PROJECT_ROOT/data/source;
 
 /* DEMO, WORKSHOP, SOURCE_SCALE, or CUSTOM */
-%let DATA_PROFILE=SOURCE_SCALE;
+%let DATA_PROFILE=WORKSHOP;
 %let CUSTOM_ORDER_ROWS=100000000;
 %let CUSTOM_CUSTOMER_ROWS=10000000;
 %let CUSTOM_PRODUCT_ROWS=7000;

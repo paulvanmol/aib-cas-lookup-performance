@@ -25,7 +25,7 @@
 %table_details(orders_dvr)
 %table_details(customers_dvr)
 
-%macro summarize(candidate=,source=,out=);
+%macro summarize(candidate=,source=,out=,compress=true);
   %do rep=0 %to &MEASURED_RUNS;
     %drop_cas(&out)
     %bench_start
@@ -37,6 +37,6 @@
     %bench_stop(experiment=Storage formats,candidate=&candidate,rep=&rep,measured=%eval(&rep>0))
   %end;
 %mend;
-%summarize(candidate=STANDARD,source=result_standard,out=sum_standard)
-%summarize(candidate=DVR,source=result_dvr,out=sum_dvr)
-%summarize(candidate=COMPRESSED,source=result_compressed,out=sum_compressed)
+%summarize(candidate=STANDARD,source=result_standard,out=sum_standard,compress=true)
+%summarize(candidate=DVR,source=result_dvr,out=sum_dvr,compress=true)
+%summarize(candidate=COMPRESSED,source=result_compressed,out=sum_compressed,compress=true)

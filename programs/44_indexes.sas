@@ -6,7 +6,7 @@ proc cas;
     casout={caslib="&CASLIB",name="customers_indexed",indexVars={"CustomerID"},replace=true};
 quit;
 %bench_stop(experiment=Indexes,candidate=BUILD_CUSTOMER_INDEX,phase=PREP,rep=1,measured=1)
-%table_details(customer_indexed)
+%table_details(customers_indexed)
 
 %macro x5(candidate=,dim=,out=,selective=0);
   %do rep=0 %to &MEASURED_RUNS;
