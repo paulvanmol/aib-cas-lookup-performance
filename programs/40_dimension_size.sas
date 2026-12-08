@@ -6,7 +6,7 @@
     proc fedsql sessref=&CAS_SESSION %plan_opts(&rep);
       create table &caslib..x1_country {options replace=true} as
       select o.OrderID,o.OrderDate,o.CustomerID,o.Country,o.ProductID,o.Quantity,c.Country_Name
-      from &caslib..orders_raw o left join &caslib..country_thin c on o.Country=c.Country;
+      from &caslib..orders_raw o left join &caslib..countrys_thin c on o.Country=c.Country;
     quit;
     %bench_stop(experiment=Dimension size,candidate=COUNTRY_DIRECT,rep=&rep,measured=%eval(&rep>0))
   %end;
