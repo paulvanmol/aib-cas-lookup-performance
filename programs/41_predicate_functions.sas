@@ -6,7 +6,7 @@
     proc fedsql sessref=&CAS_SESSION %plan_opts(&rep);
       create table &caslib..x2_function_join {options replace=true} as
       select o.OrderID,o.OrderDate,o.CustomerID,o.Country,o.ProductID,o.Quantity,c.Country_Name
-      from &caslib..orders_raw o left join &caslib..country_thin c
+      from &caslib..orders_raw o left join &caslib..countrys_thin c
         on upper(trim(o.Country))=upper(trim(c.Country));
     quit;
     %bench_stop(experiment=Predicate functions,candidate=COUNTRY_FUNCTION,rep=&rep,measured=%eval(&rep>0))
@@ -20,7 +20,7 @@
     proc fedsql sessref=&CAS_SESSION %plan_opts(&rep);
       create table &caslib..x2_direct_join {options replace=true} as
       select o.OrderID,o.OrderDate,o.CustomerID,o.Country,o.ProductID,o.Quantity,c.Country_Name
-      from &caslib..orders_raw o left join &caslib..country_thin c on o.Country=c.Country;
+      from &caslib..orders_raw o left join &caslib..countrys_thin c on o.Country=c.Country;
     quit;
     %bench_stop(experiment=Predicate functions,candidate=COUNTRY_DIRECT,rep=&rep,measured=%eval(&rep>0))
   %end;
