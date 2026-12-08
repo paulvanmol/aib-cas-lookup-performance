@@ -27,9 +27,9 @@
       select o.OrderID,o.OrderDate,o.CustomerID,o.Country,o.ProductID,o.Quantity,
              c.Country_Name,p.Item,p.Manufacturer,u.CustomerName
       from &caslib..orders_raw o
-      left join &caslib..country_thin c on o.Country=c.Country
-      left join &caslib..product_thin p on o.ProductID=p.ProductID
-      left join &caslib..customer_thin u on o.CustomerID=u.CustomerID;
+      left join &caslib..countrys_thin c on o.Country=c.Country
+      left join &caslib..products_thin p on o.ProductID=p.ProductID
+      left join &caslib..customers_thin u on o.CustomerID=u.CustomerID;
     quit;
     %bench_stop(experiment=Column pruning,candidate=LEAN_PREPARED,rep=&rep,measured=%eval(&rep>0))
   %end;
