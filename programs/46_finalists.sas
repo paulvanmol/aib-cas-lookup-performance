@@ -16,7 +16,7 @@
   %end;
 %mend;
 %finalist(candidate=FULL_DIRECT,orders=orders_raw,customer=customers_raw,out=finalist_full)
-%finalist(candidate=LEAN_DIRECT,orders=orders_raw,customer=customer_thin,out=finalist_lean)
+%finalist(candidate=LEAN_DIRECT,orders=orders_raw,customer=customers_thin,out=finalist_lean)
 %finalist(candidate=PARTITIONED,orders=orders_by_customer,customer=customer_by_customer,out=finalist_partitioned)
 %finalist(candidate=COMPRESSED,orders=orders_compressed,customer=customers_compressed,out=finalist_compressed)
 %finalist(candidate=DVR,orders=orders_dvr,customer=customers_dvr,out=finalist_dvr)
