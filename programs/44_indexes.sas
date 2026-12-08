@@ -7,7 +7,7 @@ proc cas;
 quit;
 %bench_stop(experiment=Indexes,candidate=BUILD_CUSTOMER_INDEX,phase=PREP,rep=1,measured=1)
 %table_details(customers_indexed)
-
+options msglevel=i;
 %macro x5(candidate=,dim=,out=,selective=0);
   %do rep=0 %to &MEASURED_RUNS;
     %drop_cas(&out)
